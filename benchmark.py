@@ -213,6 +213,8 @@ def main() -> None:
     }
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "summary.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    demo_data = json.dumps({"report": report, "trace": trace}, separators=(",", ":"))
+    (args.out / "demo-data.js").write_text(f"window.benchmarkData = {demo_data};\n", encoding="utf-8")
     with (args.out / "trace.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.DictWriter(file, fieldnames=list(trace[0]))
         writer.writeheader()

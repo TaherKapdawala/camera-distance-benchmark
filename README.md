@@ -1,6 +1,10 @@
 # Camera distance benchmark
 
-An independent synthetic benchmark for estimating the distance to a vehicle from the width of its detected bounding box. It compares a single-frame estimate, a hold-last baseline, and a constant-velocity Kalman filter.
+**How reliably can a single camera estimate the distance to a vehicle?** This independent benchmark compares raw box-width estimates, a hold-last baseline, and a Kalman tracker across 480 synthetic trajectories.
+
+[**Open the interactive benchmark ↗**](https://taherkapdawala.github.io/camera-distance-benchmark/)
+
+Scrub through a simulated approach and switch between steady motion, an occlusion, braking during the gap, and an incorrect vehicle width. On visible frames during a steady approach, mean error fell from **2.02 m to 0.76 m**. With the wrong vehicle width, the filtered estimate still missed by **8.32 m** on average.
 
 ![A sample braking trajectory through an occlusion, alongside distance error across four scenarios](benchmark.png)
 
@@ -14,7 +18,7 @@ python -m pip install 'matplotlib>=3.6'
 python plot_results.py
 ```
 
-The benchmark writes aggregate metrics to `results/summary.json` and the first trajectory of each scenario to `results/trace.csv`. The repository includes [reference results](reference-results.json) from one run. Timing varies by machine.
+The benchmark writes aggregate metrics to `results/summary.json` and the first trajectory of each scenario to `results/trace.csv`. It also generates `results/demo-data.js`. Copy that file to the project root to refresh the data used by `index.html`. The repository includes the [reference results](reference-results.json) used by the demo. Timing varies by machine.
 
 ## Measurement and tracking
 

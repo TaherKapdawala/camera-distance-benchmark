@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f2eb">
+<title>Camera Distance Benchmark · Taher Kapdawala</title>
+<style>
+:root{--ink:#122637;--muted:#52616a;--accent:#0a6c64;--paper:#f5f2eb;--line:#deded5;--chart:#102735;--raw:#84bfff;--hold:#ffc880;--kalman:#67e2c6;--truth:#f5fbff;font-family:Inter,'Segoe UI',system-ui,sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button,a,input{touch-action:manipulation}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.2em}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #dc813c;outline-offset:4px}button{cursor:pointer}.wrap{width:min(1180px,calc(100% - 68px));margin:auto}.mono{font:600 .73rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.065em;text-transform:uppercase}
+header{border-bottom:1px solid #dddcd2}.nav{display:flex;justify-content:space-between;align-items:center;min-height:70px;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:730;font-size:.95rem}.mark{width:29px;height:29px;display:grid;place-items:center;background:var(--ink);border-radius:7px;color:var(--kalman)}.mark::before{content:'';width:12px;height:12px;border:1px solid currentColor;border-radius:50%;box-shadow:inset 0 0 0 3px var(--ink),inset 0 0 0 5px currentColor}.nav a{font-size:.86rem;font-weight:680;text-decoration:none}.nav a:hover{text-decoration:underline}.nav a span{color:#0a6c64;margin-left:3px}
+.hero{display:grid;grid-template-columns:1.55fr 1fr;gap:46px;align-items:end;padding:58px 0 40px}.hero .mono{color:var(--accent)}h1{font-size:clamp(3rem,6.65vw,6.2rem);line-height:.98;letter-spacing:-.075em;margin:.18em 0 .23em;font-weight:760;text-wrap:balance}.intro{max-width:530px;margin:0;color:var(--muted);font-size:clamp(.95rem,1.45vw,1.11rem);line-height:1.57}.feature{border-left:1px solid #c5c9bf;padding:4px 0 6px 24px;align-self:end}.feature strong{display:block;font-size:clamp(2.25rem,4vw,4rem);line-height:.94;letter-spacing:-.065em;color:var(--accent);font-weight:770;font-variant-numeric:tabular-nums}.feature p{line-height:1.5;margin:10px 0 0;font-size:.94rem;color:var(--muted);max-width:285px}.feature .mono{display:block;margin:0 0 9px;color:var(--muted)}
+.lab{background:#fff;border:1px solid var(--line);border-radius:19px;overflow:hidden;box-shadow:0 8px 32px #12263708}.toolbar{min-height:69px;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 22px;border-bottom:1px solid var(--line)}.toolbar .mono{color:var(--muted)}.scenarios{display:flex;gap:5px;flex-wrap:wrap}.scenarios button{border:1px solid transparent;background:transparent;padding:7px 11px;border-radius:7px;font-size:.84rem;color:#344c57;font-weight:670}.scenarios button:hover{border-color:#c6d2cd}.scenarios button[aria-pressed="true"]{background:#dceee7;color:#07574f;border-color:#dceee7}.body{display:grid;grid-template-columns:minmax(0,2.38fr) minmax(245px,1fr)}.chart-shell{background:var(--chart);color:#eef7fa;min-width:0;padding:23px 22px 17px}.chart-heading{display:flex;align-items:start;justify-content:space-between;gap:12px}.chart-heading h2,.score h2{font-size:1.16rem;letter-spacing:-.03em;margin:0 0 5px}.chart-heading p{font-size:.82rem;color:#a9c1ce;line-height:1.45;margin:0}.chart-heading output{color:#d7e6ec;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.83rem}.readings{display:flex;gap:15px;flex-wrap:wrap;margin:17px 0 1px;font-size:.72rem;color:#b7cbd6}.readings span{display:inline-flex;align-items:center;gap:6px}.readings i{width:9px;height:3px;border-radius:2px;background:var(--series-color);display:inline-block}.readings b{font-weight:690;color:#f5fbff;font-variant-numeric:tabular-nums}.chart{display:block;width:100%;height:287px}.controls{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:15px}.controls button{border:1px solid #bdd5d84a;border-radius:7px;background:#1c3949;color:#effafd;font-size:.83rem;padding:7px 12px;min-width:70px}.controls button:hover{background:#2a4e60}input[type=range]{width:100%;accent-color:var(--kalman);margin:0}
+.score{padding:22px;color:var(--ink)}.score h2{margin-bottom:5px}.caption{font-size:.77rem;line-height:1.45;color:var(--muted);margin:0 0 18px}.bar-row{display:grid;grid-template-columns:51px 1fr 48px;gap:9px;align-items:center;margin:13px 0;font-size:.76rem;font-weight:680}.bar-track{height:7px;background:#eef1ed;border-radius:8px;overflow:hidden}.bar-fill{height:100%;border-radius:8px}.bar-row output{text-align:right;font-variant-numeric:tabular-nums}.bars{min-height:77px}.gap{border-top:1px solid var(--line);padding-top:15px;margin-top:17px}.gap dt{font-weight:720;font-size:.83rem;margin:0 0 4px}.gap dd{margin:0 0 12px;color:var(--muted);font-size:.83rem;line-height:1.43;font-variant-numeric:tabular-nums}.takeaway{margin:15px 0 0;padding:11px 12px;background:#f4f5f0;border-radius:6px;color:#425652;font-size:.78rem;line-height:1.48}
+.notes{display:grid;grid-template-columns:1fr 1fr;gap:36px;padding:29px 0 32px}.notes h2{font-size:.95rem;margin:0 0 7px}.notes p{color:var(--muted);margin:0;font-size:.84rem;line-height:1.57}.notes a{font-weight:650}.foot{border-top:1px solid #dddcd2;padding:15px 0 21px;color:var(--muted);font-size:.78rem}.foot .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:830px){.wrap{width:calc(100% - 40px)}.hero{gap:25px;padding-top:40px}.body{grid-template-columns:minmax(0,1.85fr) minmax(215px,1fr)}.chart-shell,.score{padding-left:17px;padding-right:17px}.toolbar{padding-left:17px;padding-right:17px}.readings{gap:9px}.chart{height:258px}}
+@media(max-width:620px){.wrap{width:calc(100% - 28px)}.nav{min-height:57px}.brand{font-size:.83rem;gap:8px}.nav a{font-size:.76rem}.mark{width:23px;height:23px}.hero{grid-template-columns:1fr;gap:21px;padding:34px 0 23px}.hero h1{max-width:500px;font-size:clamp(2.65rem,12vw,4.8rem)}.feature{padding:0 0 0 13px}.feature strong{font-size:2.15rem}.feature .mono{margin-bottom:5px}.feature p{margin-top:6px}.body{grid-template-columns:1fr}.toolbar{align-items:flex-start;flex-direction:column;gap:7px}.scenarios{gap:2px}.scenarios button{font-size:.77rem;padding:6px 8px}.chart-shell{padding-top:17px}.chart{height:255px}.readings{row-gap:7px}.score{padding:19px 17px}.notes{grid-template-columns:1fr;gap:17px;padding:20px 0}.foot{padding-bottom:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><span class="brand"><span class="mark" aria-hidden="true"></span> Camera Distance Benchmark</span><a href="https://github.com/TaherKapdawala/camera-distance-benchmark">Source and methods <span aria-hidden="true">↗</span></a></div></header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <div><p class="mono">Interactive simulation · 480 trajectories</p><h1 id="hero-title">How far away is the car?</h1><p class="intro">Compare three ways to estimate distance from a noisy camera detection. Follow a single trajectory, then see how each method performed across repeated trials.</p></div>
+    <div class="feature"><span class="mono">Steady approach · visible frames</span><strong id="improvement">63%</strong><p>lower mean distance error with Kalman tracking, from <span id="feature-raw">2.02 m</span> to <span id="feature-kalman">0.76 m</span>.</p></div>
+  </section>
+  <section class="lab" aria-label="Interactive benchmark">
+    <div class="toolbar"><span class="mono">Test scenario</span><div class="scenarios" role="group" aria-label="Test scenario">
+      <button type="button" data-scenario="steady" aria-pressed="false">Steady approach</button><button type="button" data-scenario="occlusion" aria-pressed="false">Occlusion</button><button type="button" data-scenario="braking" aria-pressed="true">Braking during gap</button><button type="button" data-scenario="width_bias" aria-pressed="false">Width mismatch</button>
+    </div></div>
+    <div class="body">
+      <div class="chart-shell">
+        <div class="chart-heading"><div><h2>Distance over time</h2><p id="chart-note"></p></div><output id="time-label" aria-label="Current time"></output></div>
+        <div class="readings" id="readings" aria-label="Distance at selected time"></div>
+        <canvas class="chart" id="distance-chart" role="img" aria-label="Distance over time. Move the playback slider to read exact distances from the legend."></canvas>
+        <div class="controls"><button id="play" type="button" aria-pressed="false">Play</button><label class="sr-only" for="time-slider">Playback time</label><input id="time-slider" type="range" min="0" value="0" step="1"></div>
+      </div>
+      <aside class="score" aria-label="Aggregate results">
+        <h2>Mean distance error</h2><p class="caption" id="metric-caption"></p><div class="bars" id="bars"></div>
+        <dl class="gap" id="secondary"></dl><p class="takeaway" id="takeaway"></p>
+      </aside>
+    </div>
+  </section>
+  <div class="notes">
+    <section><h2>What the camera sees</h2><p>A pinhole model turns vehicle width into pixels. The simulation adds pixel noise and removes detections during gaps. Every estimator starts with the same assumed vehicle width.</p></section>
+    <section><h2>What the benchmark measures</h2><p>The error panel averages detected frames across 120 trials per scenario. The graph shows one example. The published <a href="reference-results.json">reference results</a> include gap error, recovery and estimator timing.</p></section>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><span>Taher Kapdawala</span><span>Independent benchmark using synthetic camera measurements</span></div></footer>
+<script src="demo-data.js"></script>
+<script>
+(() => {
+  'use strict';
+  const {report, trace} = window.benchmarkData;
+  const scenarios = {
+    steady: ['A steadily approaching vehicle with noisy box widths.', 'Tracking reduces frame-to-frame jitter when the vehicle keeps moving at roughly the same rate.'],
+    occlusion: ['Detections disappear for 1.35 seconds while the vehicle continues approaching.', 'Repeating the last distance falls behind a moving vehicle. The Kalman filter keeps predicting distance through the gap.'],
+    braking: ['The relative approach accelerates while the detection is hidden for 1.35 seconds.', 'Constant-velocity prediction reduced gap error in these trials. It still drifted when the actual motion changed during the gap.'],
+    width_bias: ['The vehicle is 1.55 m wide. Each estimator assumes 1.8 m.', 'All three estimators inherit the same scale error. Smoothing helps with noise, while the incorrect width keeps the estimate biased.'],
+  };
+  const colors = {truth_m:'#f5fbff', raw:'#84bfff', hold:'#ffc880', kalman:'#67e2c6'};
+  const labels = {truth_m:'Truth',raw:'Raw',hold:'Hold last',kalman:'Kalman'};
+  const get = id => document.getElementById(id);
+  const slider = get('time-slider');
+  const play = get('play');
+  const canvas = get('distance-chart');
+  const ctx = canvas.getContext('2d');
+  const fmt = value => value == null ? '—' : `${value.toFixed(2)} m`;
+  let rows, index = 0, animation = null, startedAt = 0, startIndex = 0;
+  const raw = report.scenarios.steady.raw.visible_mae_m;
+  const kalman = report.scenarios.steady.kalman.visible_mae_m;
+  get('improvement').textContent = `${Math.round(100 * (1 - kalman / raw))}%`;
+  get('feature-raw').textContent = fmt(raw);
+  get('feature-kalman').textContent = fmt(kalman);
+  const series = Object.keys(labels).map(key => {
+    const item = document.createElement('span');
+    item.style.setProperty('--series-color', colors[key]);
+    const swatch = document.createElement('i');
+    swatch.setAttribute('aria-hidden','true');
+    const value = document.createElement('b');
+    item.append(swatch, `${labels[key]} `, value);
+    get('readings').append(item);
+    return [key,value];
+  });
+
+  function draw() {
+    const {width, height} = canvas.getBoundingClientRect();
+    if (!width || !height || !rows) return;
+    const ratio = window.devicePixelRatio || 1;
+    if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+    }
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    ctx.clearRect(0,0,width,height);
+    const left = 41, right = width - 13, top = 21, bottom = height - 27;
+    const maxTime = rows.at(-1).time_s;
+    const values = rows.flatMap(row => Object.keys(labels).map(key => row[key])).filter(value => value != null);
+    const min = 10 * Math.floor(Math.min(...values) / 10);
+    const max = 10 * Math.ceil(Math.max(...values) / 10);
+    const x = t => left + t / maxTime * (right - left);
+    const y = d => bottom - (d - min) / (max - min) * (bottom - top);
+    const gap = rows.filter(row => !row.visible);
+    if (gap.length) {
+      const begin = x(gap[0].time_s);
+      const end = x(gap.at(-1).time_s + report.frame_interval_s);
+      ctx.fillStyle = '#ecc08322';
+      ctx.fillRect(begin,top,end - begin,bottom - top);
+      ctx.fillStyle = '#ffcf91';
+      ctx.font = '10px ui-monospace, monospace';
+      if (end - begin > 47) ctx.fillText('GAP',begin + 5,top + 14);
+    }
+    ctx.font = '11px ui-monospace, monospace';
+    ctx.fillStyle = '#adc1ce';
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = '#52798c52';
+    const grid = (max - min > 80) ? 20 : 10;
+    for (let d = min; d <= max; d += grid) {
+      ctx.beginPath();ctx.moveTo(left,y(d));ctx.lineTo(right,y(d));ctx.stroke();
+      ctx.fillText(`${d}`,left - 25,y(d) + 4);
+    }
+    for (let t=0;t<=maxTime;t+=width<410?2:1) ctx.fillText(`${t}s`,x(t)-4,bottom+18);
+    ctx.fillText('m',left-25,top-8);
+    for (const key of ['truth_m','hold','kalman']) {
+      ctx.beginPath();let connected = false;
+      for (const row of rows) {
+        if (row[key] == null || (key === 'hold' && row.visible)) {connected=false;continue;}
+        const px=x(row.time_s), py=y(row[key]);
+        if (connected) ctx.lineTo(px,py);else ctx.moveTo(px,py);
+        connected=true;
+      }
+      ctx.strokeStyle=colors[key];ctx.lineWidth=key==='truth_m'?1.6:2;ctx.stroke();
+    }
+    ctx.fillStyle=colors.raw;ctx.globalAlpha=.65;
+    for (const row of rows) {
+      if (row.raw == null) continue;
+      ctx.beginPath();ctx.arc(x(row.time_s),y(row.raw),1.55,0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    const frame=rows[index];
+    ctx.beginPath();ctx.moveTo(x(frame.time_s),top);ctx.lineTo(x(frame.time_s),bottom);
+    ctx.strokeStyle='#b7cfda';ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.stroke();ctx.setLineDash([]);
+    for (const key of Object.keys(labels)) {
+      if (frame[key] == null || (key==='hold' && frame.visible)) continue;
+      ctx.beginPath();ctx.arc(x(frame.time_s),y(frame[key]),3,0,Math.PI*2);ctx.fillStyle=colors[key];ctx.fill();
+    }
+  }
+
+  function updateFrame() {
+    const frame=rows[index];
+    slider.value=index;
+    const timeText=`${frame.time_s.toFixed(2)} s`;
+    slider.setAttribute('aria-valuetext',timeText);
+    get('time-label').value=timeText;
+    for (const [key,value] of series) value.textContent=fmt(frame[key]);
+    draw();
+  }
+
+  function stop() {
+    if (animation !== null) cancelAnimationFrame(animation);
+    animation=null;
+    play.textContent='Play';
+    play.setAttribute('aria-pressed','false');
+  }
+
+  function tick(now) {
+    index=Math.min(rows.length-1,startIndex+Math.floor((now-startedAt)/(report.frame_interval_s*1000)));
+    updateFrame();
+    if (index===rows.length-1) stop();else animation=requestAnimationFrame(tick);
+  }
+
+  function choose(name) {
+    stop();
+    rows=trace.filter(row=>row.scenario===name);
+    const firstMissing=rows.findIndex(row=>!row.visible);
+    index=firstMissing<0?Math.floor(rows.length/2):firstMissing+Math.floor(rows.filter(row=>!row.visible).length/2);
+    slider.max=rows.length-1;
+    for (const button of document.querySelectorAll('[data-scenario]')) button.setAttribute('aria-pressed',String(button.dataset.scenario===name));
+    const result=report.scenarios[name];
+    const maximum=Math.max(...Object.values(result).map(row=>row.visible_mae_m));
+    get('chart-note').textContent=scenarios[name][0];
+    get('metric-caption').textContent=`Visible frames · ${report.trials_per_scenario} trials`;
+    get('bars').replaceChildren(...Object.entries(result).map(([key,data])=>{
+      const row=document.createElement('div');row.className='bar-row';
+      const label=document.createElement('span');label.textContent=labels[key];
+      const track=document.createElement('span');track.className='bar-track';track.setAttribute('aria-hidden','true');
+      const fill=document.createElement('span');fill.className='bar-fill';fill.style.display='block';fill.style.width=`${100*data.visible_mae_m/maximum}%`;
+      fill.style.background={raw:'#3f76a6',hold:'#b26a2a',kalman:'#0d8978'}[key];track.append(fill);
+      const value=document.createElement('output');value.value=fmt(data.visible_mae_m);row.append(label,track,value);return row;
+    }));
+    const gap=result.kalman.occluded_mae_m;
+    const rowsOfText=gap == null ? [['Scenario coverage','All estimators return a distance on every frame.']]
+      : [['Error during the gap',`Hold last ${fmt(result.hold.occluded_mae_m)} · Kalman ${fmt(gap)}`],
+         ['Frames with an estimate',`Raw ${result.raw.coverage_pct.toFixed(1)}% · Kalman ${result.kalman.coverage_pct.toFixed(0)}%`]];
+    get('secondary').replaceChildren(...rowsOfText.flatMap(([term,description])=>{
+      const dt=document.createElement('dt');dt.textContent=term;
+      const dd=document.createElement('dd');dd.textContent=description;return [dt,dd];
+    }));
+    get('takeaway').textContent=scenarios[name][1];
+    updateFrame();
+  }
+
+  for (const button of document.querySelectorAll('[data-scenario]')) button.addEventListener('click',()=>choose(button.dataset.scenario));
+  slider.addEventListener('input',()=>{stop();index=Number(slider.value);updateFrame();});
+  play.addEventListener('click',()=>{
+    if (animation!==null) {stop();return;}
+    if (index===rows.length-1) index=0;
+    startIndex=index;startedAt=performance.now();
+    play.textContent='Pause';play.setAttribute('aria-pressed','true');animation=requestAnimationFrame(tick);
+  });
+  new ResizeObserver(draw).observe(canvas);
+  choose('braking');
+})();
+</script>
+</body>
+</html>

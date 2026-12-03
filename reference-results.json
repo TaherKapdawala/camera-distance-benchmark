@@ -14,7 +14,7 @@
         "coverage_pct": 100.0,
         "recovery_success_pct": null,
         "median_recovery_s": null,
-        "median_estimator_us_per_frame": 0.07635161458333334
+        "median_estimator_us_per_frame": 0.07646708333333334
       },
       "hold": {
         "visible_mae_m": 2.019399364394413,
@@ -22,7 +22,7 @@
         "coverage_pct": 100.0,
         "recovery_success_pct": null,
         "median_recovery_s": null,
-        "median_estimator_us_per_frame": 0.08835541666666667
+        "median_estimator_us_per_frame": 0.08897286458333334
       },
       "kalman": {
         "visible_mae_m": 0.7555051888828846,
@@ -30,7 +30,7 @@
         "coverage_pct": 100.0,
         "recovery_success_pct": null,
         "median_recovery_s": null,
-        "median_estimator_us_per_frame": 0.747316875
+        "median_estimator_us_per_frame": 0.7472471875
       }
     },
     "occlusion": {
@@ -40,7 +40,7 @@
         "coverage_pct": 83.125,
         "recovery_success_pct": 99.16666666666667,
         "median_recovery_s": 0.15000000000000002,
-        "median_estimator_us_per_frame": 0.0682653125
+        "median_estimator_us_per_frame": 0.06786895833333334
       },
       "hold": {
         "visible_mae_m": 2.00515842418582,
@@ -48,7 +48,7 @@
         "coverage_pct": 100.0,
         "recovery_success_pct": 99.16666666666667,
         "median_recovery_s": 0.15000000000000002,
-        "median_estimator_us_per_frame": 0.08051453125
+        "median_estimator_us_per_frame": 0.08089848958333333
       },
       "kalman": {
         "visible_mae_m": 0.7756551686500334,
@@ -56,7 +56,7 @@
         "coverage_pct": 100.0,
         "recovery_success_pct": 100.0,
         "median_recovery_s": 0.0,
-        "median_estimator_us_per_frame": 0.6851255729166666
+        "median_estimator_us_per_frame": 0.6829740104166667
       }
     },
     "braking": {
@@ -66,7 +66,7 @@
         "coverage_pct": 83.125,
         "recovery_success_pct": 99.16666666666667,
         "median_recovery_s": 0.1,
-        "median_estimator_us_per_frame": 0.06757755208333334
+        "median_estimator_us_per_frame": 0.06777109375
       },
       "hold": {
         "visible_mae_m": 1.6658235360074152,
@@ -74,7 +74,7 @@
         "coverage_pct": 100.0,
         "recovery_success_pct": 99.16666666666667,
         "median_recovery_s": 0.1,
-        "median_estimator_us_per_frame": 0.08063697916666666
+        "median_estimator_us_per_frame": 0.08078130208333334
       },
       "kalman": {
         "visible_mae_m": 0.6790215663921116,
@@ -82,7 +82,7 @@
         "coverage_pct": 100.0,
         "recovery_success_pct": 100.0,
         "median_recovery_s": 0.0,
-        "median_estimator_us_per_frame": 0.6826617708333333
+        "median_estimator_us_per_frame": 0.6824671875
       }
     },
     "width_bias": {
@@ -92,7 +92,7 @@
         "coverage_pct": 100.0,
         "recovery_success_pct": null,
         "median_recovery_s": null,
-        "median_estimator_us_per_frame": 0.075808125
+        "median_estimator_us_per_frame": 0.07680317708333333
       },
       "hold": {
         "visible_mae_m": 8.876603968971077,
@@ -100,7 +100,7 @@
         "coverage_pct": 100.0,
         "recovery_success_pct": null,
         "median_recovery_s": null,
-        "median_estimator_us_per_frame": 0.08825604166666666
+        "median_estimator_us_per_frame": 0.08901385416666667
       },
       "kalman": {
         "visible_mae_m": 8.316752497769537,
@@ -108,7 +108,7 @@
         "coverage_pct": 100.0,
         "recovery_success_pct": null,
         "median_recovery_s": null,
-        "median_estimator_us_per_frame": 0.7475811458333333
+        "median_estimator_us_per_frame": 0.7455526041666667
       }
     }
   }
